@@ -121,7 +121,7 @@ h1 span { display: block; font-size: 0.62em; font-weight: 600; color: var(--ink)
 .sheet svg .r.s { pointer-events: stroke; }
 .sheet svg .r.blink { animation: blink 0.9s ease-in-out infinite alternate; }
 .sheet svg .r.s.blink { animation: blink-line 0.9s ease-in-out infinite alternate; }
-.sheet svg .line.blink { stroke: #d48a00; }
+.sheet svg .line.blink { stroke: #6f6a78; }
 .sheet svg .flash { animation: flash 0.35s ease-in-out 3; }
 
 .tools { flex: none; width: calc(var(--blob) * 3 + var(--unit) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--unit) * 0.7); }
@@ -245,12 +245,13 @@ h1 span { display: block; font-size: 0.62em; font-weight: 600; color: var(--ink)
 @keyframes shake { 20% { transform: translateX(-0.3em) rotate(-3deg); } 60% { transform: translateX(0.3em) rotate(3deg); } }
 @keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
 @keyframes hop { 30% { transform: translateY(-12%) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
-@keyframes blink { from { fill: #ffffff; } to { fill: #ffe27a; } }
-@keyframes blink-line { from { stroke: #ffffff; } to { stroke: #ffe27a; } }
+/* what to paint blinks grey: a yellow blink made a part look already painted yellow (and the outline orange) */
+@keyframes blink { from { fill: #ffffff; } to { fill: #dcdcdc; } }
+@keyframes blink-line { from { stroke: #ffffff; } to { stroke: #dcdcdc; } }
 @keyframes flash { 50% { stroke: #f4b400; stroke-width: 12; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .sheet svg .r.blink { fill: #ffe9a0; }
-  .sheet svg .r.s.blink { stroke: #ffe9a0; }
+  .sheet svg .r.blink { fill: #e6e6e6; }
+  .sheet svg .r.s.blink { stroke: #e6e6e6; }
   .sheet svg .line.blink { stroke-dasharray: 10 8; }
 }
